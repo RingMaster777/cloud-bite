@@ -22,7 +22,7 @@ public class OrderHub : Hub
         {
             var tenantId = _tenantService.GetCurrentTenantId();
             var groupName = $"tenant_{tenantId}";
-            
+
             await Groups.AddToGroupAsync(Context.ConnectionId, groupName);
             _logger.LogInformation("Client {ConnectionId} joined group {GroupName}", Context.ConnectionId, groupName);
         }
@@ -40,7 +40,7 @@ public class OrderHub : Hub
         {
             var tenantId = _tenantService.GetCurrentTenantId();
             var groupName = $"tenant_{tenantId}";
-            
+
             await Groups.RemoveFromGroupAsync(Context.ConnectionId, groupName);
             _logger.LogInformation("Client {ConnectionId} left group {GroupName}", Context.ConnectionId, groupName);
         }

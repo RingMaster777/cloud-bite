@@ -41,7 +41,7 @@ public class CloudBiteTenantStore : IMultiTenantStore<CloudBiteTenantInfo>
     public async Task<IEnumerable<CloudBiteTenantInfo>> GetAllAsync()
     {
         var connectionString = _configuration.GetConnectionString("DefaultConnection")!;
-        
+
         var tenants = await _context.Tenants
             .Where(t => t.IsActive)
             .ToListAsync();
@@ -89,7 +89,7 @@ public class CloudBiteTenantStore : IMultiTenantStore<CloudBiteTenantInfo>
     {
         var tenant = await _context.Tenants
             .FirstOrDefaultAsync(t => t.Subdomain == identifier);
-        
+
         if (tenant == null) return false;
 
         _context.Tenants.Remove(tenant);

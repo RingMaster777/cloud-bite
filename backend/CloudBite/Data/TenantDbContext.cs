@@ -24,10 +24,10 @@ public class TenantDbContext : DbContext
     {
         if (_tenantInfo is CloudBiteTenantInfo tenantInfo && !string.IsNullOrEmpty(tenantInfo.SchemaName))
         {
-            options.UseNpgsql(tenantInfo.ConnectionString, 
+            options.UseNpgsql(tenantInfo.ConnectionString,
                 o => o.MigrationsHistoryTable("__EFMigrationsHistory", tenantInfo.SchemaName)
                        .MigrationsAssembly("CloudBite"))
-                .ConfigureWarnings(w => 
+                .ConfigureWarnings(w =>
                     w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
         }
     }

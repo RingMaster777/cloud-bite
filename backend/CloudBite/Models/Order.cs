@@ -13,6 +13,6 @@ public class Order
     public string? PaymentMethod { get; set; } // Cash, Card, Mobile
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? CompletedAt { get; set; }
-    
+
     public List<OrderItem> OrderItems { get; set; } = new();
 }

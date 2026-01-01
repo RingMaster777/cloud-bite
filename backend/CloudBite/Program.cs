@@ -48,14 +48,14 @@ builder.Services.AddMultiTenant<CloudBiteTenantInfo>()
     {
         var httpContext = context as HttpContext;
         if (httpContext == null) return null;
-        
+
         // For login endpoint, check query string first
-        if (httpContext.Request.Path.StartsWithSegments("/auth/login") && 
+        if (httpContext.Request.Path.StartsWithSegments("/auth/login") &&
             httpContext.Request.Query.TryGetValue("subdomain", out var subdomainParam))
         {
             return subdomainParam.ToString();
         }
-        
+
         // Extract subdomain from host
         var host = httpContext.Request.Host.Host;
         var parts = host.Split('.');
@@ -63,7 +63,7 @@ builder.Services.AddMultiTenant<CloudBiteTenantInfo>()
         {
             return parts[0];
         }
-        
+
         return null;
     })
     .WithStore<CloudBiteTenantStore>(ServiceLifetime.Scoped);
@@ -103,7 +103,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             IssuerSigningKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
         };
-        
+
         // For SignalR
         options.Events = new JwtBearerEvents
         {
@@ -145,7 +145,7 @@ logger.LogInformation("Environment: {Environment}", app.Environment.EnvironmentN
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(c => 
+    app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "CloudBite API v1");
         c.RoutePrefix = string.Empty;
@@ -160,7 +160,7 @@ app.Use(async (context, next) =>
         context.Request.Method,
         context.Request.Path,
         context.Connection.RemoteIpAddress);
-    
+
     try
     {
         await next();

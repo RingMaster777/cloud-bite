@@ -15,8 +15,8 @@ public class TenantService
     private readonly ILogger<TenantService> _logger;
 
     public TenantService(
-        AppDbContext context, 
-        IMultiTenantContextAccessor<CloudBiteTenantInfo> multiTenantContextAccessor, 
+        AppDbContext context,
+        IMultiTenantContextAccessor<CloudBiteTenantInfo> multiTenantContextAccessor,
         IConfiguration configuration,
         ILogger<TenantService> logger)
     {
@@ -64,7 +64,7 @@ public class TenantService
 
     public async Task<Tenant> CreateTenantAsync(string name, string subdomain, string ownerEmail, string ownerPassword)
     {
-        _logger.LogInformation("Starting tenant creation: Name={Name}, Subdomain={Subdomain}, Email={Email}", 
+        _logger.LogInformation("Starting tenant creation: Name={Name}, Subdomain={Subdomain}, Email={Email}",
             name, subdomain, ownerEmail);
 
         // Validate subdomain format
@@ -107,18 +107,18 @@ public class TenantService
             // Create owner user
             await CreateOwnerUserAsync(schemaName, ownerEmail, ownerPassword);
 
-            _logger.LogInformation("Tenant {TenantName} ({TenantId}) created successfully with subdomain {Subdomain}", 
+            _logger.LogInformation("Tenant {TenantName} ({TenantId}) created successfully with subdomain {Subdomain}",
                 name, tenant.Id, subdomain);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to create schema for tenant {TenantId}: {ErrorMessage}", tenant.Id, ex.Message);
-            
+
             if (ex.InnerException != null)
             {
                 _logger.LogError(ex.InnerException, "Inner exception: {InnerMessage}", ex.InnerException.Message);
             }
-            
+
             // Rollback tenant creation
             _context.Tenants.Remove(tenant);
             await _context.SaveChangesAsync();
@@ -131,14 +131,14 @@ public class TenantService
     private async Task CreateTenantSchemaAsync(string schemaName)
     {
         var connString = _configuration.GetConnectionString("DefaultConnection")!;
-        
+
         try
         {
             // Create schema using minimal SQL - only what's absolutely necessary
             _logger.LogDebug("Creating schema: {SchemaName}", schemaName);
             await using var connection = new NpgsqlConnection(connString);
             await connection.OpenAsync();
-            
+
             await using var command = new NpgsqlCommand($"CREATE SCHEMA IF NOT EXISTS {schemaName}", connection);
             await command.ExecuteNonQueryAsync();
             _logger.LogDebug("Schema created successfully: {SchemaName}", schemaName);
@@ -155,20 +155,20 @@ public class TenantService
     private async Task CreateOwnerUserAsync(string schemaName, string email, string password)
     {
         var connString = _configuration.GetConnectionString("DefaultConnection")!;
-        
+
         _logger.LogDebug("Creating owner user in schema {SchemaName}", schemaName);
-        
+
         // Use raw SQL for inserting the user - simpler than trying to use DbContext during setup
         await using var connection = new NpgsqlConnection(connString);
         await connection.OpenAsync();
-        
+
         var passwordHash = BCrypt.Net.BCrypt.HashPassword(password);
         var userId = Guid.NewGuid();
-        
+
         var sql = $@"
             INSERT INTO {schemaName}.users (""Id"", ""Email"", ""PasswordHash"", ""FullName"", ""Role"", ""IsActive"", ""CreatedAt"")
             VALUES (@Id, @Email, @PasswordHash, @FullName, @Role, @IsActive, @CreatedAt)";
-            
+
         await using var command = new NpgsqlCommand(sql, connection);
         command.Parameters.AddWithValue("@Id", userId);
         command.Parameters.AddWithValue("@Email", email);
@@ -177,7 +177,7 @@ public class TenantService
         command.Parameters.AddWithValue("@Role", "Owner");
         command.Parameters.AddWithValue("@IsActive", true);
         command.Parameters.AddWithValue("@CreatedAt", DateTime.UtcNow);
-        
+
         try
         {
             await command.ExecuteNonQueryAsync();
@@ -194,7 +194,7 @@ public class TenantService
     {
         if (string.IsNullOrWhiteSpace(subdomain) || subdomain.Length < 3 || subdomain.Length > 50)
             return false;
-        
+
         return System.Text.RegularExpressions.Regex.IsMatch(subdomain, "^[a-z0-9]+(?:-[a-z0-9]+)*$");
     }
 }

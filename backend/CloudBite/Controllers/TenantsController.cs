@@ -13,7 +13,7 @@ public class TenantsController : ControllerBase
     private readonly ILogger<TenantsController> _logger;
 
     public TenantsController(
-        TenantService tenantService, 
+        TenantService tenantService,
         EmailService emailService,
         ILogger<TenantsController> logger)
     {

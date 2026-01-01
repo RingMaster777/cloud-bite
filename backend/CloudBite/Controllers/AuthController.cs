@@ -28,12 +28,12 @@ public class AuthController : ControllerBase
     public async Task<ActionResult<UserDto>> Register([FromBody] RegisterUserRequest request)
     {
         var user = await _authService.RegisterUserAsync(
-            request.Email, 
-            request.Password, 
-            request.FullName, 
+            request.Email,
+            request.Password,
+            request.FullName,
             request.Role
         );
-        
+
         var userDto = new UserDto(user.Id, user.Email, user.FullName, user.Role);
         return CreatedAtAction(nameof(Login), userDto);
     }

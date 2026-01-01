@@ -24,7 +24,7 @@ public class CreateOrderCommandHandler : IRequestHandler<CreateOrderCommand, Ord
     private readonly TenantService _tenantService;
 
     public CreateOrderCommandHandler(
-        TenantDbContext context, 
+        TenantDbContext context,
         IHubContext<OrderHub> hubContext,
         TenantService tenantService)
     {
@@ -47,7 +47,7 @@ public class CreateOrderCommandHandler : IRequestHandler<CreateOrderCommand, Ord
         if (menuItems.Count != menuItemIds.Distinct().Count())
             throw new BadRequestException("One or more menu items not found");
 
-        var total = request.Items.Sum(item => 
+        var total = request.Items.Sum(item =>
             menuItems[item.MenuItemId].Price * item.Quantity);
 
         var order = new Order
@@ -110,7 +110,7 @@ public class UpdateOrderStatusCommandHandler : IRequestHandler<UpdateOrderStatus
     private readonly TenantService _tenantService;
 
     public UpdateOrderStatusCommandHandler(
-        TenantDbContext context, 
+        TenantDbContext context,
         IHubContext<OrderHub> hubContext,
         TenantService tenantService)
     {
@@ -161,7 +161,7 @@ public class CompleteOrderCommandHandler : IRequestHandler<CompleteOrderCommand,
         var order = await _context.Orders
             .Include(o => o.OrderItems)
             .FirstOrDefaultAsync(o => o.Id == request.Id, cancellationToken);
-            
+
         if (order == null)
             throw new NotFoundException("Order not found");
 

@@ -42,7 +42,7 @@ public class ErrorHandlingMiddleware
         var correlationId = context.TraceIdentifier;
 
         // Log detailed error information
-        _logger.LogError(exception, 
+        _logger.LogError(exception,
             "API Error: {Method} {Path} | Status: {StatusCode} | CorrelationId: {CorrelationId} | Message: {Message}",
             method, path, statusCode, correlationId, exception.Message);
 

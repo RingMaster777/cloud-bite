@@ -26,6 +26,7 @@ A modern, enterprise-grade SaaS platform for restaurant management featuring com
 ## 🚀 Features
 
 ### Multi-Tenancy (Schema-per-Tenant)
+
 - **Complete Data Isolation** - Each tenant gets a dedicated PostgreSQL schema
 - **Finbuckle.MultiTenant** - Industry-standard multi-tenancy framework (v7.0.0)
 - **Subdomain Resolution** - Automatic tenant identification (e.g., `joes-pizza.cloudbite.com`)
@@ -33,6 +34,7 @@ A modern, enterprise-grade SaaS platform for restaurant management featuring com
 - **14-Day Free Trial** - Automatic trial management
 
 ### Core Restaurant Management
+
 - 📋 **Menu Management** - Full CRUD operations with categories, pricing, and images
 - 🍽️ **Table Management** - Track status, capacity, and real-time availability
 - 📦 **Order Management** - Kitchen orders, order tracking, status updates
@@ -41,12 +43,14 @@ A modern, enterprise-grade SaaS platform for restaurant management featuring com
 - 👥 **User Management** - Role-based access (Owner, Manager, Waiter, Kitchen Staff)
 
 ### Real-time Features
+
 - 🔔 **Live Order Notifications** - SignalR push notifications to kitchen
 - 📱 **Order Status Updates** - Real-time updates to all connected clients
 - 🔄 **Table Status Sync** - Instant availability updates
 - 📈 **Live Dashboard** - Real-time sales and order metrics
 
 ### Security & Authentication
+
 - 🔐 **JWT Authentication** - Stateless token-based auth
 - 🛡️ **Role-Based Access Control** - Granular permissions per user role
 - 🔒 **Tenant Isolation** - Guaranteed data privacy between tenants
@@ -57,6 +61,7 @@ A modern, enterprise-grade SaaS platform for restaurant management featuring com
 ## 🛠️ Technology Stack
 
 ### Backend (.NET 9 Web API)
+
 - .NET 9 Web API
 - Entity Framework Core 9 with PostgreSQL
 - **Finbuckle.MultiTenant (v7.0.0)** - Multi-tenancy framework
@@ -68,6 +73,7 @@ A modern, enterprise-grade SaaS platform for restaurant management featuring com
 - JWT Bearer authentication
 
 ### Frontend (Angular 19)
+
 - Angular 19 (Standalone Components)
 - Signals (reactive state)
 - TailwindCSS (styling)
@@ -76,6 +82,7 @@ A modern, enterprise-grade SaaS platform for restaurant management featuring com
 - Angular Router (lazy loading)
 
 ### Infrastructure
+
 - PostgreSQL 16 (schema-per-tenant)
 - Docker & Docker Compose
 - GitHub Actions (CI/CD)
@@ -143,6 +150,7 @@ A modern, enterprise-grade SaaS platform for restaurant management featuring com
 All business logic follows Command Query Responsibility Segregation:
 
 - **Commands** (Write Operations) → `Commands/` folder
+
   - `CreateMenuItemCommand`, `UpdateOrderCommand`, etc.
   - Validated with FluentValidation
   - Return operation results
@@ -158,15 +166,15 @@ All business logic follows Command Query Responsibility Segregation:
 
 ### Subscription Tiers
 
-| Feature | **Free Trial** | **Basic** | **Professional** | **Enterprise** |
-|---------|----------------|-----------|------------------|----------------|
-| Duration | 14 days | $29/month | $79/month | Custom Pricing |
-| Tables | 5 | 15 | Unlimited | Unlimited |
-| Menu Items | 20 | 100 | Unlimited | Unlimited |
-| Users | 2 | 5 | 25 | Unlimited |
-| Support | Email | Email | Priority | Dedicated |
-| Analytics | Basic | Standard | Advanced | Custom |
-| Real-time Updates | ✅ | ✅ | ✅ | ✅ |
+| Feature           | **Free Trial** | **Basic** | **Professional** | **Enterprise** |
+| ----------------- | -------------- | --------- | ---------------- | -------------- |
+| Duration          | 14 days        | $29/month | $79/month        | Custom Pricing |
+| Tables            | 5              | 15        | Unlimited        | Unlimited      |
+| Menu Items        | 20             | 100       | Unlimited        | Unlimited      |
+| Users             | 2              | 5         | 25               | Unlimited      |
+| Support           | Email          | Email     | Priority         | Dedicated      |
+| Analytics         | Basic          | Standard  | Advanced         | Custom         |
+| Real-time Updates | ✅             | ✅        | ✅               | ✅             |
 
 ### Registration → First Order Workflow
 
@@ -265,22 +273,26 @@ All business logic follows Command Query Responsibility Segregation:
 ### Quick Start (Docker)
 
 1. **Clone Repository**
+
    ```bash
    git clone https://github.com/yourusername/cloudbite.git
    cd cloudbite
    ```
 
 2. **Start All Services**
+
    ```bash
    docker-compose up -d
    ```
 
    This starts:
+
    - PostgreSQL on port 5432
    - Backend API on http://localhost:5000
    - Frontend on http://localhost:4200
 
 3. **Run Migrations**
+
    ```bash
    cd backend/CloudBite
    dotnet ef database update --context AppDbContext
@@ -296,6 +308,7 @@ All business logic follows Command Query Responsibility Segregation:
 #### 1. PostgreSQL Setup
 
 **Windows:**
+
 ```powershell
 # Download from https://www.postgresql.org/download/windows/
 # Run installer and set password
@@ -305,6 +318,7 @@ psql -U postgres
 ```
 
 **Mac:**
+
 ```bash
 brew install postgresql@16
 brew services start postgresql@16
@@ -312,6 +326,7 @@ psql postgres
 ```
 
 **Linux (Ubuntu/Debian):**
+
 ```bash
 sudo apt-get update
 sudo apt-get install postgresql-16
@@ -320,6 +335,7 @@ sudo -u postgres psql
 ```
 
 **Create Database:**
+
 ```sql
 CREATE DATABASE cloudbite_dev;
 \q
@@ -343,6 +359,7 @@ dotnet run
 ```
 
 **Configuration (appsettings.Development.json)**:
+
 ```json
 {
   "ConnectionStrings": {
@@ -415,6 +432,7 @@ frontend/cloudbite-web/src/
 ### Code Standards
 
 **C# Backend:**
+
 - PascalCase for classes, methods, properties
 - camelCase for local variables
 - Use `async/await` for all I/O operations
@@ -425,6 +443,7 @@ frontend/cloudbite-web/src/
 - Dependency injection for all services
 
 **TypeScript Frontend:**
+
 - camelCase for variables and functions
 - PascalCase for classes and interfaces
 - Use standalone components (Angular 19+)
@@ -494,7 +513,7 @@ public class CloudBiteTenantStore : IMultiTenantStore<CloudBiteTenantInfo>
     {
         var tenant = await _context.Tenants
             .FirstOrDefaultAsync(t => t.Subdomain == identifier && t.IsActive);
-        
+
         if (tenant == null) return null;
 
         return new CloudBiteTenantInfo
@@ -519,7 +538,7 @@ builder.Services.AddMultiTenant<CloudBiteTenantInfo>()
     .WithDelegateStrategy(async context =>
     {
         string? identifier = null;
-        
+
         // Extract from subdomain (joespizza.cloudbite.com)
         var host = context.Request.Host.Host;
         var parts = host.Split('.');
@@ -527,13 +546,13 @@ builder.Services.AddMultiTenant<CloudBiteTenantInfo>()
         {
             identifier = parts[0];
         }
-        
+
         // Fallback: query string (?tenant=joespizza)
         if (string.IsNullOrEmpty(identifier))
         {
             identifier = context.Request.Query["tenant"].FirstOrDefault();
         }
-        
+
         return identifier;
     })
     .WithStore<CloudBiteTenantStore>();
@@ -617,6 +636,7 @@ public class TenantService
 ### Authentication
 
 #### Register Tenant
+
 ```http
 POST /api/auth/register
 Content-Type: application/json
@@ -639,6 +659,7 @@ Response: 201 Created
 ```
 
 #### Login
+
 ```http
 POST /api/auth/login
 Content-Type: application/json
@@ -661,6 +682,7 @@ Response: 200 OK
 ### Menu Items
 
 #### Get All Menu Items
+
 ```http
 GET /api/menuitems
 Authorization: Bearer {token}
@@ -681,6 +703,7 @@ Response: 200 OK
 ```
 
 #### Create Menu Item
+
 ```http
 POST /api/menuitems
 Authorization: Bearer {token}
@@ -700,6 +723,7 @@ Response: 201 Created
 ### Tables
 
 #### Get All Tables
+
 ```http
 GET /api/tables
 Authorization: Bearer {token}
@@ -716,6 +740,7 @@ Response: 200 OK
 ```
 
 #### Update Table Status
+
 ```http
 PATCH /api/tables/{id}/status
 Authorization: Bearer {token}
@@ -731,6 +756,7 @@ Response: 200 OK
 ### Orders
 
 #### Create Order
+
 ```http
 POST /api/orders
 Authorization: Bearer {token}
@@ -759,6 +785,7 @@ Response: 201 Created
 ```
 
 #### Update Order Status
+
 ```http
 PATCH /api/orders/{id}/status
 Authorization: Bearer {token}
@@ -774,6 +801,7 @@ Response: 200 OK
 ### Dashboard
 
 #### Get Dashboard Stats
+
 ```http
 GET /api/dashboard/stats?date=2025-01-01
 Authorization: Bearer {token}
@@ -799,6 +827,7 @@ Response: 200 OK
 ### Tenants (Admin Only)
 
 #### Get All Tenants
+
 ```http
 GET /api/tenants
 Authorization: Bearer {admin-token}
@@ -824,6 +853,7 @@ Response: 200 OK
 
 1. **Import Collection**: Use `API_TESTING.md` examples
 2. **Set Environment Variables**:
+
    - `baseUrl`: http://localhost:5000
    - `tenant`: joespizza
    - `token`: (set after login)
@@ -842,6 +872,7 @@ Response: 200 OK
 ### Manual Testing
 
 #### 1. Register New Tenant
+
 ```bash
 curl -X POST http://localhost:5000/api/auth/register \
   -H "Content-Type: application/json" \
@@ -855,6 +886,7 @@ curl -X POST http://localhost:5000/api/auth/register \
 ```
 
 #### 2. Login
+
 ```bash
 curl -X POST http://testrest.localhost:5000/api/auth/login \
   -H "Content-Type: application/json" \
@@ -867,6 +899,7 @@ curl -X POST http://testrest.localhost:5000/api/auth/login \
 #### 3. Test Tenant Isolation
 
 Create data in tenant1:
+
 ```bash
 curl -X POST http://tenant1.localhost:5000/api/menuitems \
   -H "Authorization: Bearer {tenant1-token}" \
@@ -875,6 +908,7 @@ curl -X POST http://tenant1.localhost:5000/api/menuitems \
 ```
 
 Verify NOT visible in tenant2:
+
 ```bash
 curl http://tenant2.localhost:5000/api/menuitems \
   -H "Authorization: Bearer {tenant2-token}"
@@ -889,11 +923,13 @@ Should return empty array or different items.
 ### Docker Production Deployment
 
 1. **Build Images**
+
    ```bash
    docker-compose -f docker-compose.prod.yml build
    ```
 
 2. **Set Environment Variables**
+
    ```bash
    export DB_PASSWORD=secure_password
    export JWT_SECRET=your_production_secret_min_32_chars
@@ -909,7 +945,7 @@ Should return empty array or different items.
 1. **Database**: Use managed PostgreSQL (RDS/Azure Database)
 2. **Backend**: Deploy to ECS/AKS or App Service
 3. **Frontend**: Host on S3+CloudFront or Azure Static Web Apps
-4. **DNS**: Configure wildcard DNS (*.yourdomain.com)
+4. **DNS**: Configure wildcard DNS (\*.yourdomain.com)
 5. **SSL**: Use AWS Certificate Manager or Let's Encrypt
 
 ### Environment Variables (Production)

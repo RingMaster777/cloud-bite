@@ -52,7 +52,7 @@ public class AuthService
 
     public async Task<User> RegisterUserAsync(string email, string password, string fullName, string role)
     {
-        _logger.LogInformation("User registration attempt: Email={Email}, FullName={FullName}, Role={Role}", 
+        _logger.LogInformation("User registration attempt: Email={Email}, FullName={FullName}, Role={Role}",
             email, fullName, role);
 
         var exists = await _context.Users.AnyAsync(u => u.Email == email);

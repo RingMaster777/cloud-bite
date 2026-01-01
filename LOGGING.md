@@ -1,16 +1,19 @@
 # CloudBite Logging Configuration
 
 ## Overview
+
 CloudBite uses **Serilog** for comprehensive structured logging with support for multiple outputs (console and file). This guide explains how to configure and use logging.
 
 ## Logging Outputs
 
 ### 1. Console Output
+
 - **Development**: Debug level with source context
 - **Production**: Information level
 - Format: `[HH:mm:ss] {Level} {Message}`
 
 ### 2. File Output
+
 - **Location**: `logs/` folder (created automatically)
 - **Files**:
   - `cloudbite-*.txt` - Production logs (30-day retention)
@@ -19,17 +22,18 @@ CloudBite uses **Serilog** for comprehensive structured logging with support for
 
 ## Log Levels
 
-| Level | Usage | Examples |
-|-------|-------|----------|
-| **Debug** | Detailed diagnostic info | Database queries, method entry/exit |
-| **Information** | General information | API requests, successful operations |
-| **Warning** | Potentially harmful situations | Failed login attempts, missing data |
-| **Error** | Error events | Exceptions, API failures |
-| **Fatal** | Very severe error | Application shutdown |
+| Level           | Usage                          | Examples                            |
+| --------------- | ------------------------------ | ----------------------------------- |
+| **Debug**       | Detailed diagnostic info       | Database queries, method entry/exit |
+| **Information** | General information            | API requests, successful operations |
+| **Warning**     | Potentially harmful situations | Failed login attempts, missing data |
+| **Error**       | Error events                   | Exceptions, API failures            |
+| **Fatal**       | Very severe error              | Application shutdown                |
 
 ## Configuration Files
 
 ### appsettings.json (Production)
+
 ```json
 "Serilog": {
   "MinimumLevel": {
@@ -43,6 +47,7 @@ CloudBite uses **Serilog** for comprehensive structured logging with support for
 ```
 
 ### appsettings.Development.json (Development)
+
 ```json
 "Serilog": {
   "MinimumLevel": {
@@ -58,6 +63,7 @@ CloudBite uses **Serilog** for comprehensive structured logging with support for
 ## Using Logging in Your Code
 
 ### Inject ILogger in Services/Controllers
+
 ```csharp
 public class MyService
 {
@@ -79,24 +85,28 @@ public class MyService
 ## Log Examples
 
 ### API Requests
+
 ```
 [10:42:15] INF HTTP Request: POST /api/tenants/register - Client: 127.0.0.1
 [10:42:16] INF HTTP Response: POST /api/tenants/register - Status: 201
 ```
 
 ### Database Operations
+
 ```
 [10:42:15] DBG Current tenant ID retrieved: 550e8400-e29b-41d4-a716-446655440000
 [10:42:16] DBG Creating tenant schema: tenant_rashik_pizza
 ```
 
 ### Authentication
+
 ```
 [10:42:17] INF Login attempt for email: admin@example.com
 [10:42:18] INF User 550e8400-e29b-41d4-a716-446655440001 (admin@example.com) logged in successfully
 ```
 
 ### Error Handling
+
 ```
 [10:42:19] ERR API Error: POST /api/tenants | Status: BadRequest | CorrelationId: 0HN7JFHBLH3BM:00000001
          Subdomain already exists: rashik-pizza
@@ -107,10 +117,11 @@ public class MyService
 When an API request fails, check the logs in this order:
 
 1. **Console Output** - Immediate feedback during development
-2. **logs/cloudbite-*.txt** - Detailed error traces with timestamps
+2. **logs/cloudbite-\*.txt** - Detailed error traces with timestamps
 3. **Response Body** - Includes `traceId` that matches log entries
 
 ### Example Error Response
+
 ```json
 {
   "error": "Subdomain already taken",
@@ -125,6 +136,7 @@ When an API request fails, check the logs in this order:
 ## Launch Settings
 
 ### Development Profile
+
 ```json
 "CloudBite": {
   "commandName": "Project",
@@ -140,6 +152,7 @@ When an API request fails, check the logs in this order:
 - Swagger UI available at `http://localhost:5000`
 
 ### Production Profile
+
 ```json
 "CloudBite-Production": {
   "commandName": "Project",
@@ -182,12 +195,14 @@ curl -X POST http://localhost:5000/api/auth/login \
 ## Best Practices
 
 ✅ **DO:**
+
 - Log at appropriate levels (Debug for internal flow, Info for business events)
 - Include relevant context (User ID, Tenant ID, Request Path)
 - Log exceptions with full details
 - Use structured logging properties
 
 ❌ **DON'T:**
+
 - Log sensitive data (passwords, credit cards)
 - Use generic messages like "Error occurred"
 - Ignore exceptions without logging
@@ -196,10 +211,13 @@ curl -X POST http://localhost:5000/api/auth/login \
 ## Viewing Logs
 
 ### In Development
+
 Logs appear in the console immediately as your app runs.
 
 ### In Production
+
 Check the `logs/` folder:
+
 ```bash
 # View latest log file
 tail -f logs/cloudbite-2026-01-01.txt

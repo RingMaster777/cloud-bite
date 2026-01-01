@@ -73,11 +73,13 @@ cloudbite (database)
 Commands and Queries are separated for better organization:
 
 **Commands** (Write Operations)
+
 - CreateOrderCommand
 - UpdateOrderStatusCommand
 - CreateMenuItemCommand
 
 **Queries** (Read Operations)
+
 - GetOrdersQuery
 - GetDashboardStatsQuery
 - GetMenuItemsQuery
@@ -161,17 +163,17 @@ State management using Angular Signals for reactive updates:
 export class OrdersService {
   private ordersSignal = signal<Order[]>([]);
   orders = this.ordersSignal.asReadonly();
-  
+
   // Computed values
-  pendingOrders = computed(() => 
-    this.ordersSignal().filter(o => o.status === 'Pending')
+  pendingOrders = computed(() =>
+    this.ordersSignal().filter((o) => o.status === "Pending")
   );
 }
 
 // Component consuming signal
 export class OrderListComponent {
   orders = this.ordersService.orders;
-  
+
   // Template automatically updates when signal changes
 }
 ```
@@ -325,6 +327,7 @@ await Clients.Group($"tenant_{tenantId}")
 ### Database Scaling
 
 **Current: Single PostgreSQL Instance**
+
 ```
 ┌─────────────────┐
 │   PostgreSQL    │
@@ -337,6 +340,7 @@ await Clients.Group($"tenant_{tenantId}")
 ```
 
 **Future: Sharded Architecture**
+
 ```
 ┌─────────────────┐     ┌─────────────────┐
 │   Shard 1       │     │   Shard 2       │
@@ -354,6 +358,7 @@ await Clients.Group($"tenant_{tenantId}")
 ### Application Scaling
 
 **Horizontal Scaling with Load Balancer**
+
 ```
                  ┌──────────────┐
                  │Load Balancer │
@@ -444,6 +449,7 @@ await Clients.Group($"tenant_{tenantId}")
 ## Performance Optimizations
 
 ### Backend
+
 1. **AsNoTracking** for read-only queries
 2. **Projection** - Select only needed fields
 3. **Pagination** - Limit result sets
@@ -451,6 +457,7 @@ await Clients.Group($"tenant_{tenantId}")
 5. **Caching** - Redis for frequently accessed data
 
 ### Frontend
+
 1. **OnPush** change detection
 2. **Lazy Loading** - Route-based code splitting
 3. **TrackBy** functions in ngFor
@@ -458,6 +465,7 @@ await Clients.Group($"tenant_{tenantId}")
 5. **Bundle Size** - Tree shaking, minification
 
 ### Database
+
 1. **Indexes** on foreign keys and query columns
 2. **Connection Pooling**
 3. **Query Optimization** - Analyze slow queries
@@ -468,11 +476,12 @@ await Clients.Group($"tenant_{tenantId}")
 ### Structured Logging (Serilog)
 
 ```csharp
-Log.Information("Order created: {OrderId} for {TenantId}", 
+Log.Information("Order created: {OrderId} for {TenantId}",
     order.Id, tenantId);
 ```
 
 ### Log Levels
+
 - **Trace**: Very detailed, development only
 - **Debug**: Detailed information for debugging
 - **Information**: General informational messages
@@ -481,6 +490,7 @@ Log.Information("Order created: {OrderId} for {TenantId}",
 - **Fatal**: Critical failures
 
 ### Metrics to Track
+
 - Request/response times
 - Database query performance
 - SignalR connection count
@@ -490,6 +500,7 @@ Log.Information("Order created: {OrderId} for {TenantId}",
 ## Testing Strategy
 
 ### Backend Tests
+
 ```
 Unit Tests
 ├── Command/Query Handlers
@@ -506,6 +517,7 @@ End-to-End Tests
 ```
 
 ### Frontend Tests
+
 ```
 Unit Tests
 ├── Services

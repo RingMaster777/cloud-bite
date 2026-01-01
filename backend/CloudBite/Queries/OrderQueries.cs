@@ -73,7 +73,7 @@ public class GetOrderByIdQueryHandler : IRequestHandler<GetOrderByIdQuery, Order
         var order = await _context.Orders
             .Include(o => o.OrderItems)
             .FirstOrDefaultAsync(o => o.Id == request.Id, cancellationToken);
-            
+
         if (order == null)
             throw new NotFoundException("Order not found");
 

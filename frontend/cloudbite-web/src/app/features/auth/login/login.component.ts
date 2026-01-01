@@ -1,22 +1,29 @@
-import { Component, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../../core/services/auth.service';
+import { CommonModule } from "@angular/common";
+import { Component, signal } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { Router, RouterLink } from "@angular/router";
+import { AuthService } from "../../../core/services/auth.service";
 
 @Component({
-  selector: 'app-login',
+  selector: "app-login",
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="min-h-screen flex items-center justify-center bg-gray-100">
       <div class="max-w-md w-full bg-white rounded-lg shadow-md p-8">
-        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">CloudBite</h2>
-        <h3 class="text-xl font-semibold text-center mb-6 text-gray-600">Login to your account</h3>
-        
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">
+          CloudBite
+        </h2>
+        <h3 class="text-xl font-semibold text-center mb-6 text-gray-600">
+          Login to your account
+        </h3>
+
         <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
           <div class="mb-4">
-            <label class="block text-gray-700 text-sm font-bold mb-2" for="subdomain">
+            <label
+              class="block text-gray-700 text-sm font-bold mb-2"
+              for="subdomain"
+            >
               Restaurant Subdomain
             </label>
             <input
@@ -31,7 +38,10 @@ import { AuthService } from '../../../core/services/auth.service';
           </div>
 
           <div class="mb-4">
-            <label class="block text-gray-700 text-sm font-bold mb-2" for="email">
+            <label
+              class="block text-gray-700 text-sm font-bold mb-2"
+              for="email"
+            >
               Email
             </label>
             <input
@@ -46,7 +56,10 @@ import { AuthService } from '../../../core/services/auth.service';
           </div>
 
           <div class="mb-6">
-            <label class="block text-gray-700 text-sm font-bold mb-2" for="password">
+            <label
+              class="block text-gray-700 text-sm font-bold mb-2"
+              for="password"
+            >
               Password
             </label>
             <input
@@ -61,9 +74,11 @@ import { AuthService } from '../../../core/services/auth.service';
           </div>
 
           @if (error()) {
-            <div class="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
-              {{ error() }}
-            </div>
+          <div
+            class="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded"
+          >
+            {{ error() }}
+          </div>
           }
 
           <button
@@ -71,32 +86,31 @@ import { AuthService } from '../../../core/services/auth.service';
             [disabled]="loading() || !loginForm.valid"
             class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {{ loading() ? 'Logging in...' : 'Login' }}
+            {{ loading() ? "Logging in..." : "Login" }}
           </button>
         </form>
 
         <p class="mt-6 text-center text-gray-600">
-          Don't have an account? 
-          <a routerLink="/register" class="text-blue-600 hover:underline">Register</a>
+          Don't have an account?
+          <a routerLink="/register" class="text-blue-600 hover:underline"
+            >Register</a
+          >
         </p>
       </div>
     </div>
   `,
-  styles: []
+  styles: [],
 })
 export class LoginComponent {
-  subdomain = '';
-  email = '';
-  password = '';
+  subdomain = "";
+  email = "";
+  password = "";
   loading = signal(false);
-  error = signal('');
+  error = signal("");
 
-  constructor(
-    private authService: AuthService,
-    private router: Router
-  ) {
+  constructor(private authService: AuthService, private router: Router) {
     // Load subdomain from localStorage if available
-    const stored = localStorage.getItem('subdomain');
+    const stored = localStorage.getItem("subdomain");
     if (stored) {
       this.subdomain = stored;
     }
@@ -104,19 +118,21 @@ export class LoginComponent {
 
   onSubmit() {
     this.loading.set(true);
-    this.error.set('');
+    this.error.set("");
 
-    this.authService.login(this.email, this.password, this.subdomain).subscribe({
-      next: () => {
-        this.router.navigate(['/dashboard']);
-      },
-      error: (err) => {
-        this.error.set(err.message || 'Login failed');
-        this.loading.set(false);
-      },
-      complete: () => {
-        this.loading.set(false);
-      }
-    });
+    this.authService
+      .login(this.email, this.password, this.subdomain)
+      .subscribe({
+        next: () => {
+          this.router.navigate(["/dashboard"]);
+        },
+        error: (err) => {
+          this.error.set(err.message || "Login failed");
+          this.loading.set(false);
+        },
+        complete: () => {
+          this.loading.set(false);
+        },
+      });
   }
 }

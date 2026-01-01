@@ -14,10 +14,10 @@ public class TenantDbContextFactory : IDesignTimeDbContextFactory<TenantDbContex
             .Build();
 
         var connectionString = configuration.GetConnectionString("DefaultConnection")!;
-        
+
         var optionsBuilder = new DbContextOptionsBuilder<TenantDbContext>();
         optionsBuilder.UseNpgsql(connectionString);
-        
+
         // Pass null for design-time migrations
         return new TenantDbContext(optionsBuilder.Options, null);
     }
