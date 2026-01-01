@@ -1,0 +1,29 @@
+# Backend (.NET)
+backend/CloudBite/bin/
+backend/CloudBite/obj/
+backend/CloudBite/.vs/
+backend/CloudBite/*.user
+backend/CloudBite/logs/
+.DS_Store
+
+# Frontend (Angular)
+frontend/cloudbite-web/node_modules/
+frontend/cloudbite-web/dist/
+frontend/cloudbite-web/.angular/
+
+# Environment files
+**/appsettings.*.json
+!**/appsettings.Development.json.example
+frontend/cloudbite-web/src/environments/environment.prod.ts
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*.user
+
+# OS
+.DS_Store
+Thumbs.db

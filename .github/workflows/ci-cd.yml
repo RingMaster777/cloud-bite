@@ -1,0 +1,69 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '9.0.x'
+    
+    - name: Restore dependencies
+      run: dotnet restore ./backend/CloudBite/CloudBite.csproj
+    
+    - name: Build
+      run: dotnet build ./backend/CloudBite/CloudBite.csproj --configuration Release --no-restore
+    
+    - name: Test
+      run: dotnet test ./backend/CloudBite/CloudBite.csproj --no-restore --verbosity normal
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '20'
+    
+    - name: Install dependencies
+      run: |
+        cd frontend/cloudbite-web
+        npm ci
+    
+    - name: Build
+      run: |
+        cd frontend/cloudbite-web
+        npm run build -- --configuration production
+    
+    - name: Lint
+      run: |
+        cd frontend/cloudbite-web
+        npm run lint
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: [backend-build, frontend-build]
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+    
+    - name: Build Docker images
+      run: |
+        docker-compose build

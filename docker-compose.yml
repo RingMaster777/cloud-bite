@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cloudbite-postgres
+    environment:
+      POSTGRES_DB: cloudbite
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - cloudbite-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend/CloudBite
+      dockerfile: Dockerfile
+    container_name: cloudbite-api
+    ports:
+      - "5000:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=cloudbite;Username=postgres;Password=postgres123
+      - Jwt__Key=YourSuperSecretKeyMustBeAtLeast32CharactersLong!
+      - Jwt__Issuer=CloudBite
+      - Jwt__Audience=CloudBiteUsers
+      - Jwt__ExpirationHours=24
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - cloudbite-network
+
+  web:
+    build:
+      context: ./frontend/cloudbite-web
+      dockerfile: Dockerfile
+    container_name: cloudbite-web
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+    networks:
+      - cloudbite-network
+
+networks:
+  cloudbite-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
